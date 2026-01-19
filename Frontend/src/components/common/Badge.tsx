@@ -244,7 +244,7 @@ export const PerformanceLevelBadge: React.FC<{
 
 // Status Badges
 export const StatusBadge: React.FC<{ 
-  status: 'draft' | 'submitted' | 'under_review' | 'evaluated' | 'published' | 'revision_requested'
+  status: 'draft' | 'submitted' | 'under_review' | 'evaluated' | 'published' | 'revision_requested' | 'moderated'
 }> = ({ status }) => {
   const config = {
     draft: { variant: 'gray' as BadgeVariant, label: 'Draft', dot: true },
@@ -253,6 +253,7 @@ export const StatusBadge: React.FC<{
     evaluated: { variant: 'green' as BadgeVariant, label: 'Evaluated', dot: true },
     published: { variant: 'purple' as BadgeVariant, label: 'Published', dot: false },
     revision_requested: { variant: 'red' as BadgeVariant, label: 'Revision Requested', dot: true },
+    moderated: { variant: 'indigo' as BadgeVariant, label: 'Moderated', dot: true },
   };
 
   const { variant, label, dot } = config[status];
