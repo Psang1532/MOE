@@ -1,0 +1,43 @@
+// Optimized tsconfig.json for React + CBC Idea Bank
+{
+  "compilerOptions": {
+    "target": "ES2020",                 // Modern JavaScript
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],  // Browser APIs
+    "jsx": "react-jsx",                 // React 18 JSX transform
+    "module": "ESNext",                 // Modern modules
+    "moduleResolution": "node",         // Find modules like Node.js does
+
+    // Type Checking - STRICT MODE
+    
+    "strict": true,                     // Enable ALL strict checks
+    "noImplicitAny": true,             // Must specify types (no "any")
+    "strictNullChecks": true,          // Catch null/undefined errors
+    "strictFunctionTypes": true,       // Strict function parameter checks
+    
+    // Module Resolution
+    "esModuleInterop": true,           // Better import compatibility
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,         // Allow importing JSON files
+    "isolatedModules": true,           // Each file can be compiled separately
+    
+    // Output
+    "noEmit": true,                    // Don't output .js files (React Scripts handles it)
+    "skipLibCheck": true,              // Skip checking library files (faster)
+    
+    // Advanced
+    "forceConsistentCasingInFileNames": true,  // Catch case-sensitive import errors
+    "allowJs": true,                   // Allow mixing .js and .ts files during migration
+  },
+  
+  // Which files to include
+  "include": [
+    "src/**/*"                         // All files in src/ folder
+  ],
+  
+  // Which files to exclude
+  "exclude": [
+    "node_modules",                    // Don't check dependencies
+    "build",                           // Don't check compiled output
+    "dist"                             // Don't check distribution folder
+  ]
+}
