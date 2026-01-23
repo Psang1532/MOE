@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from App import router
+from app import router
 from db import Base, engine
 
 app = FastAPI()

@@ -11,8 +11,8 @@ from db import get_db
 from db.schema.add_enterprise import SocialEnterpriseProject, ProjectStatus, GradeLevel
 from db.schema.add_user import User, UserType
 from settings import settings
-from App.services import enterprise_service
-from App.services import common as service_common
+from app.services import enterprise_service
+from app.services import common as service_common
 
 router = APIRouter(prefix="/enterprise", tags=["social_enterprise"])
 
@@ -72,6 +72,15 @@ async def create_project(
     document: Optional[UploadFile] = File(None),
     db: AsyncSession = Depends(get_db)
 ):
+    print("Received enterprise request:")
+    print(f"  student_id: {student_id}")
+    print(f"  project_title: {project_title}")
+    print(f"  grade_level: {grade_level}")
+    print(f"  has_document: {document is not None}")
+    if not document:
+        print("No document provided")
+
+    
     try:
         new_project = await enterprise_service.create_project(
             db=db,

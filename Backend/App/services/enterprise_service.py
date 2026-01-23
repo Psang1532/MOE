@@ -2,8 +2,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from db.schema.add_enterprise import SocialEnterpriseProject, ProjectStatus, GradeLevel
 from db.schema.add_user import User
 from datetime import datetime
-from App.services import common, storage
-from App.repositories import enterprise_repo
+from app.services import common, storage
+from app.repositories import enterprise_repo
 from typing import Optional
 
 
