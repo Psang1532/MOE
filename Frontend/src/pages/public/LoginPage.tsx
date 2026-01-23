@@ -1,3 +1,5 @@
+// src/pages/public/LoginPage.tsx
+
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Button from '../../components/common/Button';
@@ -51,7 +53,7 @@ const LoginPage: React.FC = () => {
         } else if (userType === 'teacher') {
           navigate('/teacher/dashboard');
         } else {
-          alert('Moderator dashboard - Coming soon!');
+          navigate('/moderator/dashboard');
         }
       }, 1500);
     }
