@@ -10,10 +10,10 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - appdb_postgres_data:/var/lib/postgresql/data
 
   backend:
-    build: .
+    build: ./backend
     ports:
       - "8000:8000"
     volumes:
@@ -35,4 +35,4 @@ services:
       - backend
 
 volumes:
-  postgres_data:
+  appdb_postgres_data:
