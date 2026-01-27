@@ -1,3 +1,5 @@
+// src/components/layout/Sidebar.tsx
+
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -11,7 +13,7 @@ interface NavItem {
   path: string;
   badge?: string | number;
   gradeRestriction?: 12;
-  role?: 'student' | 'teacher' | 'both';
+  role?: 'student' | 'teacher' | 'moderator' | 'both';
 }
 
 /**
@@ -21,7 +23,7 @@ interface SidebarProps {
   activePath?: string;
   userGrade?: number;
   onNavigate?: (path: string) => void;
-  userRole?: 'student' | 'teacher';
+  userRole?: 'student' | 'teacher' | 'moderator';
 }
 
 /**
@@ -152,8 +154,59 @@ const Sidebar: React.FC<SidebarProps> = ({
     },
   ];
 
+  /**
+   * Moderator Navigation Items
+   */
+  const moderatorNavItems: NavItem[] = [
+    {
+      id: 'dashboard',
+      label: 'Executive Dashboard',
+      icon: '🏠',
+      path: '/moderator/dashboard',
+      role: 'moderator',
+    },
+    {
+      id: 'rankings',
+      label: 'National Rankings',
+      icon: '📊',
+      path: '/moderator/rankings',
+      role: 'moderator',
+    },
+    {
+      id: 'counties',
+      label: 'County Audits',
+      icon: '🏛️',
+      path: '/moderator/counties',
+      role: 'moderator',
+    },
+    {
+      id: 'reports',
+      label: 'Policy Reports',
+      icon: '📋',
+      path: '/moderator/reports',
+      role: 'moderator',
+    },
+    {
+      id: 'export',
+      label: 'Data Export',
+      icon: '📁',
+      path: '/moderator/export',
+      role: 'moderator',
+    },
+    {
+      id: 'help',
+      label: 'Help & Support',
+      icon: '❓',
+      path: '/moderator/help',
+      role: 'moderator',
+    },
+  ];
+
   // Select appropriate nav items based on role
-  const navItems = userRole === 'teacher' ? teacherNavItems : studentNavItems;
+  const navItems = 
+    userRole === 'moderator' ? moderatorNavItems :
+    userRole === 'teacher' ? teacherNavItems : 
+    studentNavItems;
 
   /**
    * Filter nav items based on grade (for students)
@@ -233,7 +286,11 @@ const Sidebar: React.FC<SidebarProps> = ({
       {/* Sidebar Footer - Settings */}
       <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200 bg-white">
         <button
-          onClick={() => handleClick(userRole === 'teacher' ? '/teacher/settings' : '/student/settings')}
+          onClick={() => handleClick(
+            userRole === 'moderator' ? '/moderator/settings' :
+            userRole === 'teacher' ? '/teacher/settings' : 
+            '/student/settings'
+          )}
           className={`
             w-full flex items-center gap-3 px-4 py-3 rounded-lg
             transition-all duration-200

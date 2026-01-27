@@ -1,13 +1,13 @@
 // src/components/layout/Header.tsx
 
 import React from 'react';
-import { Student, Teacher } from '../../types/user.types';
+import { Student, Teacher, Moderator } from '../../types/user.types';
 
 /**
  * Header Props
  */
 interface HeaderProps {
-  user: Student | Teacher;
+  user: Student | Teacher | Moderator;
 }
 
 /**
@@ -76,7 +76,9 @@ const Header: React.FC<HeaderProps> = ({ user }) => {
               <p className="text-xs text-gray-600">
                 {user.role === 'student' 
                   ? `Grade ${(user as Student).grade} • ${user.schoolName}`
-                  : `${(user as Teacher).subject} • ${user.schoolName}`
+                  : user.role === 'teacher'
+                  ? `${(user as Teacher).subject} • ${user.schoolName}`
+                  : `${(user as Moderator).level.toUpperCase()} Level • ${user.schoolName}`
                 }
               </p>
             </div>
