@@ -21,6 +21,7 @@ import PendingEvaluations from './pages/teacher/PendingEvaluations';
 import EvaluationForm from './pages/teacher/EvaluationForm';
 import MyEvaluations from './pages/teacher/MyEvaluations';
 import StudentAnalytics from './pages/teacher/StudentAnalytics';
+import DownloadTemplates from './pages/teacher/DownloadTemplates';
 
 // DEMO/TESTING PAGES
 import ComponentShowcase from './pages/ComponentShowcase';
@@ -84,6 +85,9 @@ function App() {
         
         {/* Student Analytics - Class performance overview */}
         <Route path="/teacher/students" element={<StudentAnalytics />} />
+        
+        {/* Download Templates - Printable submission templates for students */}
+        <Route path="/teacher/templates" element={<DownloadTemplates />} />
         
         
         {/* DEMO & TESTING ROUTES                                           */}

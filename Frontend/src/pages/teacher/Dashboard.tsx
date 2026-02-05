@@ -408,6 +408,24 @@ const TeacherDashboard: React.FC = () => {
                 </div>
               </Card.Body>
             </Card>
+
+            {/* Action 4: Download Templates */}
+            <Card hoverable onClick={() => navigate('/teacher/templates')}>
+              <Card.Body>
+                <div className="text-center py-4">
+                  <div className="text-4xl mb-3">📥</div>
+                  <h3 className="font-semibold text-gray-900 mb-2">
+                    Download Templates
+                  </h3>
+                  <p className="text-sm text-gray-600 mb-4">
+                    Print templates for offline submissions
+                  </p>
+                  <Button variant="ghost" size="small" fullWidth>
+                    Get Templates
+                  </Button>
+                </div>
+              </Card.Body>
+            </Card>
           </div>
 
         </main>
